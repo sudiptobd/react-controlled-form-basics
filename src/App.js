@@ -1,24 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import UserForm from "./UserForm";
+import UserData from "./UserData";
 
 function App() {
+  const [userData, setUserData] = useState(null);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+      <div style={{ width: "600px", margin: "20px auto" }}>
+        <h2>User Registration Form</h2>
+
+        <UserForm onSubmit={setUserData} />
+
+        <hr />
+
+        {userData && <UserData data={userData} />}
+      </div>
   );
 }
 
